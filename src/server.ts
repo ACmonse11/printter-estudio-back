@@ -22,7 +22,7 @@ app.use(express.urlencoded({ extended: true }));
 // Limitar las peticiones
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutos
-  max: 100, // 100 requests por IP
+  max: 200, // 100 requests por IP
   message: "Demasiadas peticiones, intenta más tarde."
 });
 app.use(limiter);
@@ -32,6 +32,6 @@ app.use("/api/contact", contactRoutes);
 
 
 // Iniciar servidor
-app.listen(PORT, () => {
+app.listen(PORT, () => {  
   console.log(`🔥 Servidor corriendo en http://localhost:${PORT}`);
 });

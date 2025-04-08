@@ -14,13 +14,10 @@ export const validateContactForm = (req: Request, res: Response, next: NextFunct
   const { error } = contactFormSchema.validate(req.body);
 
   if (error) {
-    // Llamar a next() con el error para que el manejador de errores lo procese
     return next({
       status: 400,
       message: error.details[0].message,
     });
   }
-
-  // Si la validación pasa, pasamos al siguiente middleware
   next();
 };
