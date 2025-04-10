@@ -4,9 +4,9 @@ import { Request, Response } from "express";
 import { sendEmail } from "../services/emailService";
 
 export const handleContactForm = async (req: Request, res: Response) => {
+  console.log("Datos recibidos: ", req.body);
   const { name, email, phone, company, message, type } = req.body;
 
-  // Aseguramos que 'company' solo se incluye cuando el tipo es 'corporative'
   const companyInfo = type === "corporative" && company ? ` ${company}` : '';
 
   try {

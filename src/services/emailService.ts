@@ -52,5 +52,12 @@ export const sendEmail = async (
     html: adminHtml
   };
 
-  await transporter.sendMail(mailOptions);
+  await transporter.sendMail(mailOptions, (error, info) => {
+    if (error) {
+      console.log("Error sending email: ", error);
+      throw new Error("Error al enviar el correo");
+    } else {
+      console.log("Email sent successfully:", info.response);
+    }
+  });
 };

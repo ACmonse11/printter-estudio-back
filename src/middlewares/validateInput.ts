@@ -14,6 +14,7 @@ export const validateContactForm = (req: Request, res: Response, next: NextFunct
   const { error } = contactFormSchema.validate(req.body);
 
   if (error) {
+    console.error("Error de validación: ", error.details);
     return next({
       status: 400,
       message: error.details[0].message,

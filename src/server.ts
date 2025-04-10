@@ -14,7 +14,11 @@ const PORT = process.env.PORT || 3000;
 
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: "https://www.printterestudio.com",
+  methods: ["GET", "POST"],
+  allowedHeaders: ["Content-Type"],
+})); 
 app.use(helmet());
 app.use(morgan("dev"));
 app.use(express.json());
