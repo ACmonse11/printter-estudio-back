@@ -10,7 +10,11 @@ import contactRoutes from "./routes/contactRoutes";
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT;
+if (!PORT) {
+  throw new Error("PORT is not defined in environment variables.");
+}
+
 
 // Middleware
 app.use(cors());
@@ -21,7 +25,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Limitar las peticiones
 const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutos
+  windowMs: 15 * 60 * 1000, 
   max: 200, // 100 requests por IP
   message: "Demasiadas peticiones, intenta más tarde."
 });
@@ -31,7 +35,6 @@ app.use(limiter);
 app.use("/api/contact", contactRoutes);
 
 
-// Iniciar servidor
 app.listen(PORT, () => {  
   console.log(`🔥 Servidor corriendo en http://localhost:${PORT}`);
 });
