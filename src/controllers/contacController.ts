@@ -6,7 +6,7 @@ export const handleContactForm = async (req: Request, res: Response) => {
   console.log("Datos recibidos: ", req.body);
   const { name, email, phone, company, message, type } = req.body;
 
-  const companyInfo = type === "Corporate" && company ? ` ${company}` : '';
+  const companyInfo = type === "corporative" && company ? ` ${company}` : '';
 
   try {
     // Enviar el correo al administrador
