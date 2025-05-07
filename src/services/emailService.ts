@@ -19,7 +19,7 @@ export const sendEmail = async (
   phone: string,
   company: string | undefined,
   message: string,
-  type: "corporative" | "social" | "Textile"
+  type: "Corporate" | "Social" | "Textile"
 ) => {
   const adminHtml = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden;">

@@ -1,5 +1,4 @@
 // contactController.ts
-
 import { Request, Response } from "express";
 import { sendEmail } from "../services/emailService";
 
@@ -7,7 +6,7 @@ export const handleContactForm = async (req: Request, res: Response) => {
   console.log("Datos recibidos: ", req.body);
   const { name, email, phone, company, message, type } = req.body;
 
-  const companyInfo = type === "corporative" && company ? ` ${company}` : '';
+  const companyInfo = type === "Corporate" && company ? ` ${company}` : '';
 
   try {
     // Enviar el correo al administrador

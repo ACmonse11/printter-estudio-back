@@ -7,7 +7,7 @@ const contactFormSchema = Joi.object({
   phone: Joi.string().optional(),
   company: Joi.string().optional(),
   message: Joi.string().required(),
-  type: Joi.string().valid("corporative", "social", "Textile").required(),
+  type: Joi.string().valid("Corporate", "Social", "Textile").required(),
 });
 
 export const validateContactForm = (req: Request, res: Response, next: NextFunction): void => {
