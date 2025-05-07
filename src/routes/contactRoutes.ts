@@ -4,11 +4,7 @@ import { validateContactForm } from "../middlewares/validateInput";
 
 const router = Router();
 
-// Permitir solicitudes preflight (CORS)
-router.options("/", (req, res) => {
-    res.sendStatus(200);
-  });
-
+// Permitir solicitudes preflight (CORS
 router.post("/", validateContactForm, handleContactForm);
 
 export default router;
